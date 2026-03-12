@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мама Лера — Психолог · Сексолог</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --clr-primary: #6b5b95;
+      --clr-primary-dark: #4a3d6e;
+      --clr-primary-light: #9584c0;
+      --clr-accent: #e8b4bc;
+      --clr-accent-warm: #f0c27f;
+      --clr-accent-rose: #d4738a;
+      --clr-bg: #faf8fc;
+      --clr-bg-warm: #fef6f0;
+      --clr-text: #2e2e3a;
+      --clr-muted: #6c6c80;
+      --clr-white: #ffffff;
+      --clr-gold: #c9a84c;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --shadow: 0 8px 32px rgba(107,91,149,.15);
+      --shadow-lg: 0 16px 48px rgba(107,91,149,.2);
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--clr-text);
+      background: var(--clr-bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(3deg); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(-2deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== NAV ========== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(107,91,149,.08);
+      z-index: 100;
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(107,91,149,.12); }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 32px;
+    }
+    .logo {
+      font-family: var(--font-heading);
+      font-weight: 700; font-size: 1.5rem;
+      color: var(--clr-primary); text-decoration: none;
+      position: relative;
+    }
+    .logo::after {
+      content: '\2726';
+      font-size: .6rem;
+      position: absolute; top: -2px; right: -14px;
+      color: var(--clr-accent-rose);
+      animation: pulse 2s infinite;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--clr-muted);
+      font-size: .95rem; font-weight: 500;
+      position: relative; transition: color .3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--clr-primary), var(--clr-accent-rose));
+      border-radius: 2px; transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--clr-primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ========== BUTTONS ========== */
+    .btn {
+      display: inline-block; padding: 16px 40px;
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dark));
+      color: var(--clr-white);
+      border: none; border-radius: 50px; font-size: 1rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(107,91,149,.3);
+      transition: all .3s;
+      font-family: var(--font-body);
+      position: relative; overflow: hidden;
+    }
+    .btn::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+      transition: left .5s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(107,91,149,.4); }
+    .btn:hover::before { left: 100%; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--clr-primary);
+      color: var(--clr-primary);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--clr-primary);
+      color: var(--clr-white);
+      box-shadow: 0 6px 24px rgba(107,91,149,.3);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 140px 32px 80px;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(232,180,188,.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(107,91,149,.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, rgba(240,194,127,.2) 0%, transparent 50%),
+        var(--clr-bg);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 700px; }
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      background: rgba(107,91,149,.1);
+      border: 1px solid rgba(107,91,149,.15);
+      border-radius: 50px;
+      font-size: .85rem; font-weight: 500;
+      color: var(--clr-primary);
+      margin-bottom: 24px;
+      letter-spacing: .5px;
+    }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      color: var(--clr-primary-dark);
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--clr-accent-rose), var(--clr-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .subtitle {
+      font-size: 1.2rem; color: var(--clr-muted);
+      max-width: 520px; margin: 16px auto 36px;
+      font-weight: 300;
+    }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(60px); opacity: .4; z-index: 0;
+      pointer-events: none;
+    }
+    .blob-1 {
+      width: 400px; height: 400px;
+      background: var(--clr-accent);
+      top: 10%; left: -5%;
+      animation: float 8s ease-in-out infinite;
+    }
+    .blob-2 {
+      width: 300px; height: 300px;
+      background: var(--clr-primary-light);
+      bottom: 10%; right: -3%;
+      animation: floatSlow 10s ease-in-out infinite;
+    }
+    .blob-3 {
+      width: 200px; height: 200px;
+      background: var(--clr-accent-warm);
+      top: 60%; left: 50%;
+      animation: float 12s ease-in-out infinite;
+    }
+    .dots-pattern {
+      position: absolute;
+      width: 120px; height: 120px;
+      background-image: radial-gradient(circle, var(--clr-primary-light) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+      opacity: .25; z-index: 1; pointer-events: none;
+    }
+    .dots-1 { top: 15%; right: 8%; }
+    .dots-2 { bottom: 20%; left: 5%; transform: rotate(15deg); }
+
+    /* ========== SECTIONS ========== */
+    section { padding: 100px 32px; position: relative; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-label {
+      display: inline-block;
+      font-size: .8rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 2px;
+      color: var(--clr-accent-rose);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--clr-primary-dark);
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 1.05rem; color: var(--clr-muted);
+      max-width: 540px; margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ========== ABOUT ========== */
+    .about { background: var(--clr-white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+    }
+    .about-image-wrapper { position: relative; }
+    .about-image-placeholder {
+      width: 100%; aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--clr-accent) 0%, var(--clr-primary-light) 100%);
+      border-radius: var(--radius-lg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+      box-shadow: var(--shadow-lg);
+      position: relative; overflow: hidden;
+    }
+    .about-image-placeholder::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(74,61,110,.15));
+    }
+    .about-decor-box {
+      position: absolute;
+      width: 120px; height: 120px;
+      border: 3px solid var(--clr-accent);
+      border-radius: var(--radius);
+      top: -20px; right: -20px;
+      z-index: -1;
+    }
+    .about-decor-circle {
+      position: absolute;
+      width: 80px; height: 80px;
+      background: var(--clr-accent-warm);
+      border-radius: 50%;
+      bottom: -15px; left: -15px;
+      opacity: .6;
+      animation: pulse 4s infinite;
+    }
+    .about-text h3 {
+      font-family: var(--font-heading);
+      font-size: 1.8rem; color: var(--clr-primary-dark);
+      margin-bottom: 20px;
+    }
+    .about-text p {
+      color: var(--clr-muted); margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+    .about-tags {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px;
+    }
+    .about-tag {
+      padding: 8px 18px;
+      background: linear-gradient(135deg, rgba(107,91,149,.08), rgba(232,180,188,.12));
+      border: 1px solid rgba(107,91,149,.1);
+      border-radius: 50px;
+      font-size: .85rem; font-weight: 500;
+      color: var(--clr-primary);
+    }
+
+    /* ========== STATS ========== */
+    .stats {
+      background: linear-gradient(135deg, var(--clr-primary-dark), var(--clr-primary));
+      padding: 60px 32px;
+      position: relative; overflow: hidden;
+    }
+    .stats::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,.08), transparent 40%),
+        radial-gradient(circle at 80% 50%, rgba(232,180,188,.1), transparent 40%);
+    }
+    .stats-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 32px; text-align: center;
+      position: relative; z-index: 1;
+    }
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2.8rem; font-weight: 700;
+      color: var(--clr-white);
+      line-height: 1.1;
+    }
+    .stat-number span { color: var(--clr-accent); }
+    .stat-label {
+      font-size: .9rem; color: rgba(255,255,255,.7);
+      margin-top: 8px;
+    }
+
+    /* ========== SERVICES ========== */
+    .services {
+      background: var(--clr-bg);
+      position: relative;
+    }
+    .services::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 300px;
+      background: linear-gradient(180deg, var(--clr-white) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px; position: relative; z-index: 1;
+    }
+    .service-card {
+      background: var(--clr-white);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      transition: all .4s cubic-bezier(.4,0,.2,1);
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(107,91,149,.06);
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--clr-primary), var(--clr-accent-rose));
+      transform: scaleX(0);
+      transition: transform .4s;
+      transform-origin: left;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 64px; height: 64px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(107,91,149,.1), rgba(232,180,188,.15));
+      border-radius: 16px;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      transition: transform .3s;
+    }
+    .service-card:hover .service-icon { transform: scale(1.1) rotate(5deg); }
+    .service-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem; margin-bottom: 12px;
+      color: var(--clr-primary-dark);
+    }
+    .service-card p { font-size: .95rem; color: var(--clr-muted); line-height: 1.7; }
+    .service-card .learn-more {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 18px; font-size: .9rem; font-weight: 600;
+      color: var(--clr-primary); text-decoration: none;
+      transition: gap .3s;
+    }
+    .service-card:hover .learn-more { gap: 10px; }
+
+    /* ========== APPROACH ========== */
+    .approach { background: var(--clr-white); overflow: hidden; }
+    .approach-timeline {
+      max-width: 700px; margin: 0 auto;
+      position: relative;
+      padding-left: 48px;
+    }
+    .approach-timeline::before {
+      content: ''; position: absolute;
+      top: 0; bottom: 0; left: 23px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--clr-accent), var(--clr-primary), var(--clr-accent-warm));
+      border-radius: 3px;
+    }
+    .approach-step {
+      position: relative;
+      padding: 0 0 48px 28px;
+    }
+    .approach-step:last-child { padding-bottom: 0; }
+    .approach-dot {
+      position: absolute; left: -36px; top: 4px;
+      width: 24px; height: 24px;
+      background: var(--clr-white);
+      border: 3px solid var(--clr-primary);
+      border-radius: 50%;
+      z-index: 1;
+      transition: all .3s;
+    }
+    .approach-dot::after {
+      content: ''; position: absolute;
+      inset: 4px; border-radius: 50%;
+      background: var(--clr-primary);
+      transform: scale(0);
+      transition: transform .3s;
+    }
+    .approach-step:hover .approach-dot { border-color: var(--clr-accent-rose); }
+    .approach-step:hover .approach-dot::after { transform: scale(1); background: var(--clr-accent-rose); }
+    .approach-step-label {
+      font-size: .75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--clr-accent-rose);
+      margin-bottom: 6px;
+    }
+    .approach-step h4 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem; margin-bottom: 8px;
+      color: var(--clr-primary-dark);
+    }
+    .approach-step p { font-size: .95rem; color: var(--clr-muted); }
+
+    /* ========== TESTIMONIALS ========== */
+    .testimonials {
+      background:
+        radial-gradient(ellipse at 30% 0%, rgba(232,180,188,.15), transparent 50%),
+        radial-gradient(ellipse at 70% 100%, rgba(107,91,149,.1), transparent 50%),
+        var(--clr-bg-warm);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+    }
+    .testimonial-card {
+      background: var(--clr-white);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: transform .3s;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); }
+    .testimonial-card::before {
+      content: '\201C';
+      position: absolute; top: 16px; right: 24px;
+      font-family: var(--font-heading);
+      font-size: 5rem; line-height: 1;
+      color: rgba(107,91,149,.08);
+    }
+    .testimonial-stars { color: var(--clr-gold); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-text { font-size: .97rem; color: var(--clr-muted); font-style: italic; line-height: 1.75; margin-bottom: 20px; }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .testimonial-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--clr-accent), var(--clr-primary-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 600; color: var(--clr-white);
+    }
+    .testimonial-name { font-weight: 600; font-size: .95rem; }
+    .testimonial-role { font-size: .82rem; color: var(--clr-muted); }
+
+    /* ========== PRICING ========== */
+    .pricing { background: var(--clr-white); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px; max-width: 960px; margin: 0 auto;
+    }
+    .price-card {
+      background: var(--clr-bg);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px; text-align: center;
+      border: 2px solid transparent;
+      transition: all .4s;
+      position: relative;
+    }
+    .price-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .price-card.featured {
+      background: linear-gradient(135deg, var(--clr-primary-dark), var(--clr-primary));
+      color: var(--clr-white);
+      box-shadow: var(--shadow-lg);
+      transform: scale(1.04);
+    }
+    .price-card.featured:hover { transform: scale(1.04) translateY(-6px); }
+    .price-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--clr-accent-rose), var(--clr-accent-warm));
+      color: var(--clr-white);
+      padding: 6px 20px; border-radius: 50px;
+      font-size: .75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .price-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem; margin-bottom: 8px;
+    }
+    .price-card.featured h3 { color: var(--clr-white); }
+    .price-card:not(.featured) h3 { color: var(--clr-primary-dark); }
+    .price-amount {
+      font-family: var(--font-heading);
+      font-size: 2.6rem; font-weight: 700;
+      margin: 16px 0 4px;
+    }
+    .price-card.featured .price-amount { color: var(--clr-white); }
+    .price-card:not(.featured) .price-amount { color: var(--clr-primary); }
+    .price-period { font-size: .9rem; opacity: .7; margin-bottom: 24px; }
+    .price-features { list-style: none; margin-bottom: 28px; }
+    .price-features li {
+      padding: 10px 0;
+      font-size: .93rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .price-features li::before { content: '\2713'; font-weight: 700; }
+    .price-card:not(.featured) .price-features li { color: var(--clr-muted); border-bottom: 1px solid rgba(107,91,149,.06); }
+    .price-card:not(.featured) .price-features li::before { color: var(--clr-primary); }
+    .price-card.featured .price-features li { color: rgba(255,255,255,.85); border-bottom: 1px solid rgba(255,255,255,.1); }
+    .price-card.featured .price-features li::before { color: var(--clr-accent); }
+    .price-card.featured .btn {
+      background: var(--clr-white);
+      color: var(--clr-primary-dark);
+    }
+
+    /* ========== FAQ ========== */
+    .faq { background: var(--clr-bg); }
+    .faq-list { max-width: 700px; margin: 0 auto; }
+    .faq-item {
+      background: var(--clr-white);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: 0 2px 12px rgba(107,91,149,.06);
+      overflow: hidden;
+      border: 1px solid rgba(107,91,149,.06);
+    }
+    .faq-question {
+      width: 100%; padding: 22px 28px;
+      background: none; border: none;
+      font-family: var(--font-body);
+      font-size: 1.02rem; font-weight: 600;
+      color: var(--clr-primary-dark);
+      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      text-align: left;
+      transition: background .2s;
+    }
+    .faq-question:hover { background: rgba(107,91,149,.03); }
+    .faq-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(107,91,149,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--clr-primary);
+      transition: transform .3s, background .3s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--clr-primary); color: var(--clr-white); }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s ease, padding .4s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-answer-inner {
+      padding: 0 28px 22px;
+      font-size: .95rem; color: var(--clr-muted); line-height: 1.75;
+    }
+
+    /* ========== CONTACT ========== */
+    .contact {
+      background:
+        radial-gradient(ellipse at 10% 90%, rgba(232,180,188,.2), transparent 40%),
+        radial-gradient(ellipse at 90% 10%, rgba(107,91,149,.1), transparent 40%),
+        var(--clr-white);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px; align-items: start;
+      max-width: 960px; margin: 0 auto;
+    }
+    .contact-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem; color: var(--clr-primary-dark);
+      margin-bottom: 16px;
+    }
+    .contact-info > p { color: var(--clr-muted); margin-bottom: 32px; }
+    .contact-method {
+      display: flex; align-items: center; gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(107,91,149,.08);
+    }
+    .contact-method-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, rgba(107,91,149,.1), rgba(232,180,188,.12));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .contact-method-label { font-size: .82rem; color: var(--clr-muted); }
+    .contact-method-value { font-weight: 600; color: var(--clr-primary-dark); font-size: .97rem; }
+    .contact-form-card {
+      background: var(--clr-white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(107,91,149,.06);
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 18px; }
+    .form-group label {
+      display: block; font-size: .82rem; font-weight: 600;
+      color: var(--clr-primary-dark); margin-bottom: 6px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid rgba(107,91,149,.1);
+      border-radius: 12px;
+      font-size: 1rem; font-family: var(--font-body);
+      outline: none;
+      background: var(--clr-bg);
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--clr-primary);
+      box-shadow: 0 0 0 4px rgba(107,91,149,.1);
+      background: var(--clr-white);
+    }
+    .contact-form textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-form .btn { width: 100%; text-align: center; }
+
+    /* ========== CTA BANNER ========== */
+    .cta-banner {
+      padding: 80px 32px;
+      background: linear-gradient(135deg, var(--clr-primary-dark) 0%, var(--clr-primary) 50%, var(--clr-accent-rose) 100%);
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,.06), transparent 30%),
+        radial-gradient(circle at 80% 50%, rgba(255,255,255,.06), transparent 30%);
+    }
+    .cta-banner h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--clr-white);
+      margin-bottom: 16px;
+      position: relative; z-index: 1;
+    }
+    .cta-banner p {
+      color: rgba(255,255,255,.8);
+      font-size: 1.05rem; margin-bottom: 28px;
+      position: relative; z-index: 1;
+    }
+    .cta-banner .btn {
+      background: var(--clr-white);
+      color: var(--clr-primary-dark);
+      position: relative; z-index: 1;
+    }
+    .cta-banner .btn:hover { box-shadow: 0 10px 40px rgba(0,0,0,.2); }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--clr-primary-dark);
+      color: rgba(255,255,255,.6);
+      padding: 48px 32px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--clr-white);
+    }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .9rem; transition: color .3s; }
+    .footer-links a:hover { color: var(--clr-white); }
+    .footer-bottom {
+      max-width: 1200px; margin: 24px auto 0;
+      padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1);
+      text-align: center; font-size: .82rem;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-image-wrapper { max-width: 360px; margin: 0 auto; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .pricing-grid { max-width: 400px; margin: 0 auto; }
+      .price-card.featured { transform: none; }
+      .price-card.featured:hover { transform: translateY(-6px); }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 64px 16px; }
+      .nav-inner { padding: 12px 16px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .82rem; }
+      .hero { padding: 120px 16px 60px; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">Мама Лера</a>
+    <ul class="nav-links">
+      <li><a href="#about">Обо мне</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#pricing">Цены</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="dots-pattern dots-1"></div>
+  <div class="dots-pattern dots-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">&#10022; Психолог &middot; Сексолог &middot; 10+ лет опыта</div>
+    <h1>Гармония начинается <em>изнутри</em></h1>
+    <p class="subtitle">Помогаю разобраться в&nbsp;себе, построить здоровые отношения и&nbsp;вернуть радость близости &mdash; бережно и&nbsp;профессионально</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn">Записаться на консультацию</a>
+      <a href="#about" class="btn btn-outline">Узнать больше</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">10<span>+</span></div>
+      <div class="stat-label">лет практики</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2000<span>+</span></div>
+      <div class="stat-label">проведённых сессий</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">500<span>+</span></div>
+      <div class="stat-label">довольных клиентов</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">98<span>%</span></div>
+      <div class="stat-label">рекомендуют друзьям</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrapper animate-on-scroll">
+        <div class="about-image-placeholder">&#129495;&#8205;&#9792;&#65039;</div>
+        <div class="about-decor-box"></div>
+        <div class="about-decor-circle"></div>
+      </div>
+      <div class="about-text animate-on-scroll">
+        <div class="section-label">Обо мне</div>
+        <h3>Лера &mdash; ваш проводник к&nbsp;внутренней гармонии</h3>
+        <p>Сертифицированный психолог и&nbsp;сексолог с&nbsp;клиническим опытом. Работаю в&nbsp;интегративном подходе, сочетая КПТ, схема-терапию и&nbsp;телесные практики.</p>
+        <p>Верю, что каждый заслуживает тёплых отношений &mdash; с&nbsp;собой и&nbsp;с&nbsp;партнёром. Создаю безоценочное пространство, где можно говорить о&nbsp;том, о&nbsp;чём обычно молчат.</p>
+        <p>Работаю очно в&nbsp;Москве и&nbsp;онлайн по&nbsp;всему миру.</p>
+        <div class="about-tags">
+          <span class="about-tag">КПТ</span>
+          <span class="about-tag">Схема-терапия</span>
+          <span class="about-tag">Сексология</span>
+          <span class="about-tag">Телесные практики</span>
+          <span class="about-tag">EMDR</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-label">Услуги</div>
+      <h2 class="section-title">Чем я могу помочь</h2>
+      <p class="section-subtitle">Подбираю формат работы под ваш запрос &mdash; от&nbsp;индивидуальной терапии до&nbsp;образовательных программ</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon">&#129504;</div>
+        <h3>Индивидуальная терапия</h3>
+        <p>Тревожность, депрессия, выгорание, кризисы идентичности &mdash; работаем с&nbsp;корнем проблемы, а&nbsp;не&nbsp;только симптомами.</p>
+        <a href="#contact" class="learn-more">Подробнее &rarr;</a>
+      </div>
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon">&#128145;</div>
+        <h3>Парная терапия</h3>
+        <p>Конфликты, охлаждение, ревность, кризисы &mdash; помогаю восстановить диалог и&nbsp;эмоциональную связь в&nbsp;паре.</p>
+        <a href="#contact" class="learn-more">Подробнее &rarr;</a>
+      </div>
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon">&#128293;</div>
+        <h3>Сексологическая консультация</h3>
+        <p>Снижение влечения, дисгармония, страхи, стеснение &mdash; разбираемся деликатно, экологично и&nbsp;профессионально.</p>
+        <a href="#contact" class="learn-more">Подробнее &rarr;</a>
+      </div>
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon">&#127807;</div>
+        <h3>Психообразование</h3>
+        <p>Лекции, вебинары и&nbsp;групповые практики по&nbsp;эмоциональному интеллекту, границам и&nbsp;здоровой сексуальности.</p>
+        <a href="#contact" class="learn-more">Подробнее &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach" class="approach">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-label">Процесс</div>
+      <h2 class="section-title">Как проходит работа</h2>
+      <p class="section-subtitle">Прозрачный и&nbsp;комфортный путь от&nbsp;первого контакта до&nbsp;результата</p>
+    </div>
+    <div class="approach-timeline">
+      <div class="approach-step animate-on-scroll">
+        <div class="approach-dot"></div>
+        <div class="approach-step-label">Шаг 1</div>
+        <h4>Знакомство</h4>
+        <p>Бесплатный 15-минутный звонок: обсудим ваш запрос, ожидания и&nbsp;решим, подходим&nbsp;ли друг другу.</p>
+      </div>
+      <div class="approach-step animate-on-scroll">
+        <div class="approach-dot"></div>
+        <div class="approach-step-label">Шаг 2</div>
+        <h4>Диагностика</h4>
+        <p>Первая расширенная сессия &mdash; глубокое интервью, выявление ключевых тем и&nbsp;формирование плана терапии.</p>
+      </div>
+      <div class="approach-step animate-on-scroll">
+        <div class="approach-dot"></div>
+        <div class="approach-step-label">Шаг 3</div>
+        <h4>Терапия</h4>
+        <p>Регулярные встречи раз в&nbsp;1&ndash;2&nbsp;недели. Домашние задания, поддержка между сессиями, постоянная обратная связь.</p>
+      </div>
+      <div class="approach-step animate-on-scroll">
+        <div class="approach-dot"></div>
+        <div class="approach-step-label">Шаг 4</div>
+        <h4>Результат и завершение</h4>
+        <p>Оцениваем прогресс, закрепляем навыки и&nbsp;плавно завершаем, когда вы готовы двигаться самостоятельно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-label">Отзывы</div>
+      <h2 class="section-title">Что говорят клиенты</h2>
+      <p class="section-subtitle">Каждый отзыв &mdash; результат доверия и&nbsp;совместной работы</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card animate-on-scroll">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">Лера помогла мне справиться с тревогой, которая мучила годами. Впервые чувствую, что дышу полной грудью. Невероятно благодарна за бережный подход.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">А</div>
+          <div>
+            <div class="testimonial-name">Анна</div>
+            <div class="testimonial-role">Индивидуальная терапия</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card animate-on-scroll">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">Мы с мужем были на грани развода. После 10 сессий мы снова разговариваем, слышим друг друга и наконец-то чувствуем близость.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">М</div>
+          <div>
+            <div class="testimonial-name">Марина и Дмитрий</div>
+            <div class="testimonial-role">Парная терапия</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card animate-on-scroll">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">Обращаться к сексологу было страшно, но Лера создала настолько комфортную атмосферу, что я смог открыться. Результат превзошёл ожидания.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">И</div>
+          <div>
+            <div class="testimonial-name">Игорь</div>
+            <div class="testimonial-role">Сексологическая консультация</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-label">Стоимость</div>
+      <h2 class="section-title">Прозрачные цены</h2>
+      <p class="section-subtitle">Инвестиция в&nbsp;себя, которая окупается качеством жизни</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card animate-on-scroll">
+        <h3>Индивидуальная</h3>
+        <div class="price-amount">4 000 &#8381;</div>
+        <div class="price-period">50 минут</div>
+        <ul class="price-features">
+          <li>Психологическое консультирование</li>
+          <li>Очно или онлайн</li>
+          <li>Полная конфиденциальность</li>
+          <li>Поддержка между сессиями</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Записаться</a>
+      </div>
+      <div class="price-card featured animate-on-scroll">
+        <div class="price-badge">Популярное</div>
+        <h3>Парная сессия</h3>
+        <div class="price-amount">6 000 &#8381;</div>
+        <div class="price-period">80 минут</div>
+        <ul class="price-features">
+          <li>Работа с обоими партнёрами</li>
+          <li>Очно или онлайн</li>
+          <li>Медиация конфликтов</li>
+          <li>Домашние задания для пары</li>
+        </ul>
+        <a href="#contact" class="btn">Записаться</a>
+      </div>
+      <div class="price-card animate-on-scroll">
+        <h3>Сексологическая</h3>
+        <div class="price-amount">5 000 &#8381;</div>
+        <div class="price-period">60 минут</div>
+        <ul class="price-features">
+          <li>Индивидуально или в паре</li>
+          <li>Деликатный подход</li>
+          <li>Комплексная диагностика</li>
+          <li>План терапии</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Записаться</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Частые вопросы</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item animate-on-scroll">
+        <button class="faq-question">
+          Как проходит первая встреча?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Первая встреча &mdash; это знакомство. Мы обсуждаем ваш запрос, историю, ожидания. Я рассказываю о своём подходе, и мы вместе решаем, как двигаться дальше. Никаких обязательств &mdash; только диалог.</div>
+        </div>
+      </div>
+      <div class="faq-item animate-on-scroll">
+        <button class="faq-question">
+          Сколько сессий нужно для результата?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Зависит от запроса. Для конкретных вопросов достаточно 5&ndash;8 сессий. Для глубинной работы с травмами может потребоваться 3&ndash;6 месяцев регулярных встреч.</div>
+        </div>
+      </div>
+      <div class="faq-item animate-on-scroll">
+        <button class="faq-question">
+          Можно ли работать онлайн?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Да, я работаю онлайн через Zoom или Google Meet. Эффективность онлайн-терапии подтверждена исследованиями. Работаю с клиентами из любой точки мира.</div>
+        </div>
+      </div>
+      <div class="faq-item animate-on-scroll">
+        <button class="faq-question">
+          Это конфиденциально?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Абсолютно. Конфиденциальность &mdash; основа моей работы. Всё, что обсуждается на сессиях, остаётся строго между нами. Я придерживаюсь этического кодекса психолога.</div>
+        </div>
+      </div>
+      <div class="faq-item animate-on-scroll">
+        <button class="faq-question">
+          Чем сексолог отличается от психолога?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Сексолог работает с вопросами сексуальности, интимности и физической близости. Я совмещаю оба направления, что позволяет видеть картину целиком: и эмоции, и тело, и отношения.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <h2>Готовы сделать первый шаг?</h2>
+  <p>Запишитесь на бесплатный 15-минутный звонок &mdash; обсудим ваш запрос без обязательств</p>
+  <a href="#contact" class="btn">Записаться бесплатно</a>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-label">Контакты</div>
+      <h2 class="section-title">Свяжитесь со мной</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info animate-on-scroll">
+        <h3>Начнём разговор</h3>
+        <p>Выберите удобный способ связи или заполните форму &mdash; я&nbsp;отвечу в&nbsp;течение 24&nbsp;часов</p>
+        <div class="contact-method">
+          <div class="contact-method-icon">&#128172;</div>
+          <div>
+            <div class="contact-method-label">Telegram</div>
+            <div class="contact-method-value">@mama_lera</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="contact-method-icon">&#128231;</div>
+          <div>
+            <div class="contact-method-label">E-mail</div>
+            <div class="contact-method-value">hello@mamalera.ru</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="contact-method-icon">&#128222;</div>
+          <div>
+            <div class="contact-method-label">Телефон</div>
+            <div class="contact-method-value">+7 (999) 123-45-67</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="contact-method-icon">&#128205;</div>
+          <div>
+            <div class="contact-method-label">Приём</div>
+            <div class="contact-method-value">Москва &middot; Онлайн</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-card animate-on-scroll">
+        <form class="contact-form" onsubmit="alert('Спасибо! Я свяжусь с вами в ближайшее время.'); return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Имя</label>
+              <input type="text" placeholder="Как вас зовут?" required>
+            </div>
+            <div class="form-group">
+              <label>Телефон</label>
+              <input type="tel" placeholder="+7 (___) ___-__-__">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Ваш запрос</label>
+            <textarea placeholder="Расскажите кратко, с чем хотели бы поработать..." required></textarea>
+          </div>
+          <button class="btn" type="submit">Отправить заявку</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Мама Лера</div>
+    <ul class="footer-links">
+      <li><a href="#about">Обо мне</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#pricing">Цены</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Мама Лера &mdash; Психолог &middot; Сексолог. Все права защищены.
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
